@@ -1,0 +1,69 @@
+% Conclusion slides
+\begin{frame}{Kết luận - Hiệu năng mô hình}
+  \textbf{Hiệu năng mô hình:}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textcolor{accentblue}{\textbf{ROC AUC}}: 0.7771
+    \item \textcolor{accentblue}{\textbf{Recall}}: 0.7002
+    \begin{itemize}
+      \footnotesize
+      \item Phát hiện 70\% khách churn
+    \end{itemize}
+    \item Cải thiện đáng kể so với baseline
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \begin{alertblock}{Đóng góp}
+    Mô hình vừa dự đoán được churn, vừa cung cấp insight định lượng cho quyết định nghiệp vụ
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Kết luận - Yếu tố ảnh hưởng}
+  \textbf{Yếu tố ảnh hưởng nổi bật:}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textcolor{mainred}{$\uparrow$ \textbf{Age}}: tăng odds churn
+    \item \textcolor{maingreen}{$\downarrow$ \textbf{IsActiveMember}}: giảm odds churn mạnh
+    \item \textcolor{mainred}{$\uparrow$ \textbf{Geography\_Germany}}: tăng odds churn
+    \item \textcolor{maingreen}{$\downarrow$ \textbf{Gender\_Male}}: giảm odds churn
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Khuyến nghị}
+  \textbf{Actionable Recommendations:}
+  
+  \vspace{0.3cm}
+  \begin{enumerate}
+    \item \textbf{Tăng tỷ lệ IsActiveMember}
+    \begin{itemize}
+      \footnotesize
+      \item Yếu tố bảo vệ mạnh nhất (OR = 0.34)
+    \end{itemize}
+    
+    \vspace{0.2cm}
+    \item \textbf{Chương trình giữ chân theo nhóm tuổi}
+    \begin{itemize}
+      \footnotesize
+      \item Tập trung vào nhóm có rủi ro cao
+    \end{itemize}
+    
+    \vspace{0.2cm}
+    \item \textbf{Phân tích sâu theo Geography}
+    \begin{itemize}
+      \footnotesize
+      \item Đặc biệt Germany để tìm nguyên nhân churn đặc thù
+    \end{itemize}
+    
+    \vspace{0.2cm}
+    \item \textbf{Tối ưu decision threshold}
+    \begin{itemize}
+      \footnotesize
+      \item Theo chi phí thay vì cố định 0.5
+    \end{itemize}
+  \end{enumerate}
+  
+  \vspace{0.4cm}
+  \textbf{Tái lập:} \texttt{python scripts/run\_pipeline.py}
+\end{frame}

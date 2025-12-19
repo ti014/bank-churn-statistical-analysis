@@ -1,0 +1,51 @@
+% Overview slides
+\begin{frame}{Tổng quan nghiên cứu}
+  \Large \textbf{Customer Churn} trong ngân hàng
+  
+  \vspace{0.4cm}
+  \textbf{Mục tiêu:}
+  \begin{itemize}
+    \item Dự đoán xác suất churn
+    \item Diễn giải các yếu tố ảnh hưởng bằng Odds Ratio
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \textbf{Phương pháp:}
+  \begin{itemize}
+    \item \textbf{Logistic Regression} (sklearn) cho dự đoán
+    \item \textbf{Logit} (statsmodels) cho suy luận thống kê
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \textbf{Dữ liệu:} 10{,}000 quan sát, tỷ lệ churn: \textbf{20.37\%}
+\end{frame}
+
+\begin{frame}{Kết quả chính - Hiệu năng mô hình}
+  \textbf{Hiệu năng mô hình:}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textcolor{accentblue}{\textbf{ROC AUC}}: \Large \textbf{0.7771}
+    \item \textcolor{accentblue}{\textbf{Recall}}: \Large \textbf{0.7002} (phát hiện 70\% khách churn)
+    \item Accuracy: 0.7135
+    \item Precision: 0.3872
+    \item F1: 0.4987
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \begin{alertblock}{}
+    Mô hình cải thiện đáng kể so với baseline, phát hiện được 70\% khách hàng churn
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Kết quả chính - Yếu tố nổi bật}
+  \textbf{Yếu tố ảnh hưởng nổi bật:}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textcolor{mainred}{$\uparrow$ \textbf{Age}}: tăng odds churn
+    \item \textcolor{maingreen}{$\downarrow$ \textbf{IsActiveMember}}: giảm odds churn mạnh
+    \item \textcolor{mainred}{$\uparrow$ \textbf{Geography\_Germany}}: tăng odds churn
+    \item \textcolor{maingreen}{$\downarrow$ \textbf{Gender\_Male}}: giảm odds churn
+  \end{itemize}
+\end{frame}

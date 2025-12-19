@@ -1,0 +1,25 @@
+\chapter{Kết luận và khuyến nghị}
+
+\section{Kết luận}
+Dựa trên kết quả hiện tại (artifacts trong \texttt{assets/outputs/}):
+\begin{itemize}
+  \item Mô hình Logistic Regression đạt ROC AUC = 0.7771 và Recall = 0.7002 trên tập test.
+  \item Phân tích Odds Ratio cho thấy các yếu tố có ảnh hưởng nổi bật gồm: \textbf{Age} (tăng odds churn), \textbf{IsActiveMember} (giảm odds churn mạnh), \textbf{Geography\_Germany} (tăng odds churn so với baseline France), và \textbf{Gender\_Male} (giảm odds churn so với baseline Female).
+\end{itemize}
+So với một mô hình ngây thơ luôn dự đoán khách ``không rời bỏ'', mô hình đề xuất không chỉ cải thiện rõ rệt khả năng phát hiện khách sắp churn mà còn cung cấp bức tranh định lượng về mức độ rủi ro theo từng nhóm đặc trưng, tạo nền tảng cho các quyết định can thiệp có mục tiêu.
+
+\section{Khuyến nghị (Actionable recommendations)}
+\begin{itemize}
+  \item Tăng tỷ lệ \textbf{IsActiveMember} (tăng tương tác/hoạt động) vì đây là yếu tố bảo vệ mạnh.
+  \item Xây chương trình giữ chân theo \textbf{nhóm tuổi} nếu mục tiêu là giảm churn ở nhóm có rủi ro cao.
+  \item Phân tích sâu theo \textbf{Geography} (đặc biệt Germany) để tìm nguyên nhân churn đặc thù.
+  \item Tối ưu \textbf{decision threshold} theo chi phí (expected cost) thay vì cố định 0.5.
+\end{itemize}
+
+\section{Tái lập (Reproducibility)}
+Pipeline tạo lại toàn bộ artifacts và hình minh hoạ (tham khảo thêm \texttt{report/README.md}):
+\begin{verbatim}
+python scripts/run_pipeline.py
+\end{verbatim}
+
+

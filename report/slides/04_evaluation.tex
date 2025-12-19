@@ -1,0 +1,70 @@
+% Model Evaluation slides
+\begin{frame}{Kết quả đánh giá mô hình}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Metric} & \textbf{Giá trị} & \textbf{Ý nghĩa} \\
+    \midrule
+    \textcolor{accentblue}{\textbf{ROC AUC}} & \Large \textbf{0.7771} & Phân biệt tốt \\
+    \textcolor{accentblue}{\textbf{Recall}} & \Large \textbf{0.7002} & Phát hiện 70\% churn \\
+    Accuracy & 0.7135 & Độ chính xác tổng thể \\
+    Precision & 0.3872 & Tỷ lệ dự đoán đúng \\
+    F1 & 0.4987 & Cân bằng Precision/Recall \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Đánh giá mô hình - Diễn giải}
+  \begin{alertblock}{}
+    Mô hình ưu tiên \textbf{Recall} (không bỏ sót khách churn) - phù hợp với mục tiêu nghiệp vụ
+  \end{alertblock}
+  
+  \vspace{0.4cm}
+  \textbf{Ý nghĩa:}
+  \begin{itemize}
+    \item Phát hiện được 70\% khách hàng sẽ churn
+    \item Cải thiện đáng kể so với baseline
+    \item Có thể điều chỉnh threshold theo trade-off cụ thể
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{ROC Curve}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.65\textwidth]{roc_curve.png}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{ROC Curve - Diễn giải}
+  \textbf{AUC = 0.7771} (cao hơn đáng kể so với baseline 0.5)
+  
+  \vspace{0.4cm}
+  \textbf{Ý nghĩa:}
+  \begin{itemize}
+    \item Nếu chọn ngẫu nhiên 1 khách churn và 1 khách không churn, xác suất mô hình gán xác suất churn cao hơn cho khách churn là 77.71\%
+    \item Khu vực phía trên bên trái: các ngưỡng có TPR cao và FPR chấp nhận được
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Confusion Matrix}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.55\textwidth]{confusion_matrix.png}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Confusion Matrix - Diễn giải}
+  \textbf{Phát hiện được 70\% khách churn} (Recall = 0.70)
+  
+  \vspace{0.4cm}
+  \textbf{Thành phần:}
+  \begin{itemize}
+    \item \textbf{True Positive (TP)}: khách churn được phát hiện đúng
+    \item \textbf{False Negative (FN)}: khách churn bị bỏ sót
+    \item \textbf{False Positive (FP)}: khách không churn bị cảnh báo nhầm
+    \item \textbf{True Negative (TN)}: khách không churn được phân loại đúng
+  \end{itemize}
+  
+  \vspace{0.3cm}
+  Có thể điều chỉnh \textbf{decision threshold} theo trade-off chi phí/lợi ích cụ thể
+\end{frame}

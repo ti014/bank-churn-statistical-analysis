@@ -1,0 +1,150 @@
+================================================================================
+PHÂN TÍCH CHI TIẾT ODDS RATIO - CÁC YẾU TỐ ẢNH HƯỞNG ĐẾN CHURN
+================================================================================
+
+
+================================================================================
+NHÂN KHẨU HỌC
+================================================================================
+
+[Age]
+   Odds Ratio: 1.0754
+   95% CI: [1.0700, 1.0809]
+   p-value: 2.5211e-175
+   Ý nghĩa thống kê: rất cao (p < 0.001)
+
+   [+] TÁC ĐỘNG: TĂNG odds churn
+   -> Độ mạnh: yếu
+   -> Ước lượng thay đổi: 7.54% (theo 1 đơn vị)
+
+[Gender_Male]
+   Odds Ratio: 0.5895
+   95% CI: [0.5298, 0.6559]
+   p-value: 3.0447e-22
+   Ý nghĩa thống kê: rất cao (p < 0.001)
+   Ghi chú: So với nhóm baseline (nhóm tham chiếu) của Gender.
+
+   [+] TÁC ĐỘNG: GIẢM odds churn
+   -> Độ mạnh: vừa phải
+   -> Ước lượng thay đổi: 41.05% (theo 1 đơn vị)
+
+
+================================================================================
+TÀI CHÍNH
+================================================================================
+
+[Balance]
+   Odds Ratio: 1.0000
+   95% CI: [1.0000, 1.0000]
+   p-value: 2.9227e-07
+   Ý nghĩa thống kê: rất cao (p < 0.001)
+
+   [+] TÁC ĐỘNG: TĂNG odds churn
+   -> Độ mạnh: yếu
+   -> Ước lượng thay đổi: 0.00% (theo 1 đơn vị)
+
+[CreditScore]
+   Odds Ratio: 0.9993
+   95% CI: [0.9988, 0.9999]
+   p-value: 1.7128e-02
+   Ý nghĩa thống kê: có ý nghĩa (p < 0.05)
+
+   [+] TÁC ĐỘNG: GIẢM odds churn
+   -> Độ mạnh: yếu
+   -> Ước lượng thay đổi: 0.07% (theo 1 đơn vị)
+
+[EstimatedSalary]
+   Odds Ratio: 1.0000
+   95% CI: [1.0000, 1.0000]
+   p-value: 3.1018e-01
+   Ý nghĩa thống kê: không có ý nghĩa thống kê (p >= 0.05)
+
+   [!] KHÔNG CÓ Ý NGHĨA THỐNG KÊ
+   -> Không có bằng chứng thống kê rằng biến này ảnh hưởng churn.
+
+
+================================================================================
+HÀNH VI SỬ DỤNG DỊCH VỤ
+================================================================================
+
+[IsActiveMember]
+   Odds Ratio: 0.3411
+   95% CI: [0.3047, 0.3820]
+   p-value: 1.4344e-77
+   Ý nghĩa thống kê: rất cao (p < 0.001)
+
+   [+] TÁC ĐỘNG: GIẢM odds churn
+   -> Độ mạnh: mạnh
+   -> Ước lượng thay đổi: 65.89% (theo 1 đơn vị)
+
+[NumOfProducts]
+   Odds Ratio: 0.9035
+   95% CI: [0.8237, 0.9909]
+   p-value: 3.1248e-02
+   Ý nghĩa thống kê: có ý nghĩa (p < 0.05)
+
+   [+] TÁC ĐỘNG: GIẢM odds churn
+   -> Độ mạnh: yếu
+   -> Ước lượng thay đổi: 9.65% (theo 1 đơn vị)
+
+[Tenure]
+   Odds Ratio: 0.9842
+   95% CI: [0.9663, 1.0024]
+   p-value: 8.8213e-02
+   Ý nghĩa thống kê: không có ý nghĩa thống kê (p >= 0.05)
+
+   [!] KHÔNG CÓ Ý NGHĨA THỐNG KÊ
+   -> Không có bằng chứng thống kê rằng biến này ảnh hưởng churn.
+
+[HasCrCard]
+   Odds Ratio: 0.9563
+   95% CI: [0.8513, 1.0743]
+   p-value: 4.5151e-01
+   Ý nghĩa thống kê: không có ý nghĩa thống kê (p >= 0.05)
+
+   [!] KHÔNG CÓ Ý NGHĨA THỐNG KÊ
+   -> Không có bằng chứng thống kê rằng biến này ảnh hưởng churn.
+
+
+================================================================================
+ĐỊA LÝ
+================================================================================
+
+[Geography_Germany]
+   Odds Ratio: 2.1700
+   95% CI: [1.9004, 2.4778]
+   p-value: 2.4136e-30
+   Ý nghĩa thống kê: rất cao (p < 0.001)
+   Ghi chú: So với nhóm baseline (nhóm tham chiếu) của Geography.
+
+   [+] TÁC ĐỘNG: TĂNG odds churn
+   -> Độ mạnh: rất mạnh
+   -> Ước lượng thay đổi: 117.00% (theo 1 đơn vị)
+
+[Geography_Spain]
+   Odds Ratio: 1.0358
+   95% CI: [0.9019, 1.1897]
+   p-value: 6.1808e-01
+   Ý nghĩa thống kê: không có ý nghĩa thống kê (p >= 0.05)
+   Ghi chú: So với nhóm baseline (nhóm tham chiếu) của Geography.
+
+   [!] KHÔNG CÓ Ý NGHĨA THỐNG KÊ
+   -> Không có bằng chứng thống kê rằng biến này ảnh hưởng churn.
+
+
+================================================================================
+TÓM TẮT: CÁC YẾU TỐ ẢNH HƯỞNG MẠNH NHẤT (p < 0.05, CI không chứa 1)
+================================================================================
+
+[+] Yếu tố bảo vệ (giảm churn):
+   - IsActiveMember: OR=0.341 (95%CI 0.305–0.382, p=1.43e-77)
+   - Gender_Male: OR=0.589 (95%CI 0.530–0.656, p=3.04e-22)
+   - NumOfProducts: OR=0.903 (95%CI 0.824–0.991, p=3.12e-02)
+   - CreditScore: OR=0.999 (95%CI 0.999–1.000, p=1.71e-02)
+
+[!] Yếu tố rủi ro (tăng churn):
+   - Geography_Germany: OR=2.170 (95%CI 1.900–2.478, p=2.41e-30)
+   - Age: OR=1.075 (95%CI 1.070–1.081, p=2.52e-175)
+   - Balance: OR=1.000 (95%CI 1.000–1.000, p=2.92e-07)
+
+Khuyến nghị: ưu tiên can thiệp vào các biến vừa có ý nghĩa thống kê vừa có hiệu ứng lớn (|OR-1| lớn).

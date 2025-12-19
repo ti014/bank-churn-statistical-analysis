@@ -1,0 +1,47 @@
+\chapter{Phân tích khám phá (EDA)}
+
+\section{Churn rate theo nhóm}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{churn_rate_by_Gender.png}
+  \caption{Tỷ lệ churn theo Gender}
+\end{figure}
+Từ biểu đồ churn theo Gender có thể quan sát thấy tỷ lệ churn giữa nam và nữ không hoàn toàn đồng nhất; một giới có xu hướng rời bỏ cao hơn, gợi ý rằng đặc điểm giới tính có thể liên quan đến hành vi sử dụng dịch vụ. Mặc dù chênh lệch tuyệt đối không quá lớn, sự khác biệt này đủ để đưa Gender vào mô hình như một biến giải thích quan trọng cần được kiểm định thêm bằng Odds Ratio.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{churn_rate_by_Geography.png}
+  \caption{Tỷ lệ churn theo Geography}
+\end{figure}
+Biểu đồ churn theo Geography cho thấy sự khác biệt rõ rệt hơn giữa các khu vực, trong đó một số quốc gia (như Germany) có tỷ lệ churn cao hơn đáng kể so với các khu vực còn lại. Điều này cho thấy yếu tố địa lý có thể phản ánh khác biệt về sản phẩm, chính sách hoặc đặc điểm kinh tế - xã hội, và là lý do hợp lý để sau đó phân tích chi tiết hệ số \(\beta\) và OR cho các biến dummy Geography trong mô hình logit.
+
+\section{Phân phối biến số theo churn}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{dist_Age_by_churn.png}
+  \caption{Phân phối Age theo churn}
+\end{figure}
+Phân phối Age theo churn cho thấy khách hàng churn có xu hướng tập trung ở nhóm tuổi cao hơn so với nhóm không churn; đường phân phối của nhóm churn dịch sang bên phải. Quan sát này phù hợp với kết quả hồi quy sau đó, khi Age có hệ số dương và OR lớn hơn 1, hàm ý rằng tuổi càng cao thì odds churn càng tăng.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{dist_Balance_by_churn.png}
+  \caption{Phân phối Balance theo churn}
+\end{figure}
+Đối với Balance, phân phối giữa hai nhóm churn và không churn cho thấy sự chênh lệch nhưng không quá tách biệt rõ như Age; một bộ phận khách có số dư lớn vẫn rời bỏ ngân hàng. Điều này giải thích phần nào việc OR của Balance rất gần 1 khi tính theo đơn vị tiền tệ gốc, và gợi ý rằng cần rescale hoặc xem xét thêm các tương tác để đánh giá vai trò thực sự của biến này.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{dist_CreditScore_by_churn.png}
+  \caption{Phân phối CreditScore theo churn}
+\end{figure}
+Biểu đồ CreditScore theo churn cho thấy khách churn thường tập trung nhiều hơn ở vùng điểm tín dụng thấp--trung bình, trong khi nhóm không churn trải rộng hơn về phía điểm cao. Xu hướng này phù hợp với trực giác rằng khách có chất lượng tín dụng thấp có thể dễ bị từ chối dịch vụ ưu đãi, từ đó tăng khả năng rời bỏ, dù trong mô hình logit hệ số CreditScore có độ lớn nhỏ nên tác động biên không quá mạnh.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{dist_EstimatedSalary_by_churn.png}
+  \caption{Phân phối EstimatedSalary theo churn}
+\end{figure}
+Phân phối EstimatedSalary giữa hai nhóm không cho thấy sự khác biệt nổi bật; hai đường phân phối gần như chồng lên nhau trên toàn miền giá trị. Điều này lý giải vì sao trong mô hình thống kê, EstimatedSalary có OR rất gần 1 và p-value không nhỏ, hàm ý rằng với đơn vị đo hiện tại, biến này không phải là yếu tố giải thích mạnh cho churn trong dataset này.
+
+

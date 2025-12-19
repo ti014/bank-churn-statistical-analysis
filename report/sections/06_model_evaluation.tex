@@ -1,0 +1,38 @@
+\chapter{Mô hình và đánh giá}
+
+\section{Thiết lập mô hình}
+Mô hình dự đoán sử dụng \textit{Logistic Regression} (hồi quy logistic) trong \textit{sklearn pipeline} (pipeline của sklearn). 
+Trong bối cảnh mất cân bằng lớp, mô hình dùng \texttt{class\_weight='balanced'} để giảm thiên lệch về lớp majority.
+
+\section{Kết quả đánh giá (Metrics)}
+\input{tables/metrics}
+\input{tables/confusion_matrix}
+
+So với một baseline đơn giản chỉ luôn dự đoán ``không churn'' (luôn dự đoán lớp 0), mô hình đạt ROC AUC và Recall cao hơn đáng kể, đồng thời nhận diện được một phần đáng kể các khách hàng sắp rời bỏ, qua đó mang lại giá trị thực tiễn trong bối cảnh ngân hàng ưu tiên phát hiện sớm churn.
+
+\section{Biểu đồ đánh giá}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{roc_curve.png}
+  \caption{ROC curve}
+\end{figure}
+Đường cong ROC cho thấy mô hình đạt diện tích dưới đường cong (ROC AUC) xấp xỉ 0.78, cao hơn đáng kể so với đường chéo ngẫu nhiên (AUC = 0.5). Điều này hàm ý rằng, nếu chọn ngẫu nhiên một khách churn và một khách không churn, xác suất để mô hình gán xác suất churn cao hơn cho khách churn là khoảng 78\%. Khu vực phía trên bên trái của đường cong thể hiện các ngưỡng mà tại đó \textit{True Positive Rate} (TPR) cao trong khi \textit{False Positive Rate} (FPR) vẫn ở mức chấp nhận được, là vùng hoạt động tiềm năng cho các chính sách can thiệp.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{confusion_matrix.png}
+  \caption{Confusion matrix}
+\end{figure}
+Confusion matrix minh hoạ chi tiết cách mô hình phân loại trên tập test tại ngưỡng quyết định hiện hành (0.5). Số lượng \textit{True Negative} (TN) cao cho thấy mô hình ít gán nhầm khách không churn thành churn, trong khi số \textit{True Positive} (TP) phản ánh số khách churn thực tế được phát hiện đúng. Ngược lại, \textit{False Positive} (FP) tương ứng với các khách bị cảnh báo churn nhưng thực tế không rời bỏ (chi phí can thiệp dư thừa), còn \textit{False Negative} (FN) là các khách churn bị bỏ sót (rủi ro mất khách). Với Recall khoảng 0.70, mô hình bắt được khoảng 70\% các khách sắp churn, chấp nhận một tỷ lệ FP nhất định -- điều này phù hợp với bối cảnh ngân hàng thường ưu tiên không bỏ sót khách có nguy cơ cao.
+
+\section{Diễn giải chi tiết về trade-off}
+Kết hợp giữa các chỉ số tổng hợp (ROC AUC, F1, Recall, Precision) và hai biểu đồ trên cho thấy mô hình đang được cấu hình theo hướng ưu tiên \textit{không bỏ sót khách churn} hơn là tối đa hoá độ chính xác tuyệt đối. Với churn, \textit{Recall} (độ bao phủ) cao giúp giảm bỏ sót khách sẽ churn (giảm FN), nhưng có thể làm giảm \textit{Precision} (độ chính xác) và làm tăng cảnh báo nhầm (FP). 
+
+Mỗi điểm trên đường cong ROC tương ứng với một \textit{decision threshold} (ngưỡng quyết định) khác nhau để chuyển xác suất dự đoán thành nhãn 0/1. Trong thực tế, việc lựa chọn threshold nên dựa trên chi phí và lợi ích cụ thể của tổ chức: 
+\begin{itemize}
+  \item Nếu chi phí mất một khách churn (FN) lớn hơn đáng kể so với chi phí chăm sóc nhầm (FP), có thể hạ thấp threshold để tăng Recall, chấp nhận thêm FP.
+  \item Ngược lại, nếu nguồn lực can thiệp hạn chế và chi phí ưu đãi cao, có thể tăng threshold để giảm FP, tập trung vào nhóm khách có xác suất churn rất cao.
+\end{itemize}
+Do đó, mô hình Logistic Regression không chỉ cung cấp điểm dự đoán duy nhất, mà còn cho phép xây dựng \textit{đường cong lựa chọn threshold} phù hợp với các kịch bản kinh doanh khác nhau dựa trên cùng một bộ xác suất đầu ra.
+
+

@@ -1,0 +1,69 @@
+% EDA slides
+\begin{frame}{Churn rate theo Gender}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{churn_rate_by_Gender.png}
+  \end{figure}
+  
+  \vspace{0.4cm}
+  \textbf{Quan sát:} Có sự khác biệt về tỷ lệ churn giữa nam và nữ
+\end{frame}
+
+\begin{frame}{Churn rate theo Geography}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{churn_rate_by_Geography.png}
+  \end{figure}
+  
+  \vspace{0.4cm}
+  \textbf{Quan sát:} \textcolor{mainred}{\textbf{Germany}} có tỷ lệ churn cao hơn đáng kể so với France và Spain
+\end{frame}
+
+\begin{frame}{Phân phối Age theo churn}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.65\textwidth]{dist_Age_by_churn.png}
+  \end{figure}
+  
+  \vspace{0.4cm}
+  \textbf{Quan sát:} Khách churn có xu hướng \textcolor{mainred}{\textbf{tuổi cao hơn}} so với nhóm không churn
+\end{frame}
+
+\begin{frame}{Phân phối CreditScore theo churn}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.65\textwidth]{dist_CreditScore_by_churn.png}
+  \end{figure}
+  
+  \vspace{0.4cm}
+  \textbf{Quan sát:} Phân phối điểm tín dụng giữa hai nhóm khá tương đồng, tuy nhiên nhóm churn có xu hướng tập trung nhẹ ở vùng điểm thấp hơn
+  
+  \vspace{0.2cm}
+  \footnotesize
+  (Lưu ý: OR = 0.9993, tác động rất nhỏ trong mô hình)
+\end{frame}
+
+\begin{frame}{Phân phối Balance theo churn}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.65\textwidth]{dist_Balance_by_churn.png}
+  \end{figure}
+  
+  \vspace{0.4cm}
+  \textbf{Quan sát:} Chênh lệch không rõ rệt giữa hai nhóm churn và không churn
+\end{frame}
+
+\begin{frame}{Phân phối EstimatedSalary theo churn}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.65\textwidth]{dist_EstimatedSalary_by_churn.png}
+  \end{figure}
+  
+  \vspace{0.4cm}
+  \textbf{Quan sát:} Phân phối gần như trùng nhau giữa hai nhóm
+  
+  \vspace{0.3cm}
+  \begin{alertblock}{}
+    Balance và EstimatedSalary có tác động biên nhỏ trong mô hình
+  \end{alertblock}
+\end{frame}

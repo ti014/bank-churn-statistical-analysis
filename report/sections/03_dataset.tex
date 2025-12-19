@@ -1,0 +1,56 @@
+\chapter{Dữ liệu}
+
+\section{Nguồn dữ liệu}
+Dataset sử dụng là \texttt{data/Churn\_Modelling.csv}. Biến mục tiêu (target) là \texttt{Exited}.
+
+\section{Đặc tả biến (Feature specification)}
+Các nhóm biến chính:
+\begin{itemize}
+  \item \textbf{Categorical features} (biến phân loại): \texttt{Geography}, \texttt{Gender}.
+  \item \textbf{Numeric features} (biến số): \texttt{CreditScore}, \texttt{Age}, \texttt{Tenure}, \texttt{Balance}, \texttt{NumOfProducts}, \texttt{HasCrCard}, \texttt{IsActiveMember}, \texttt{EstimatedSalary}.
+  \item \textbf{ID columns} (cột định danh, loại khỏi mô hình): \texttt{RowNumber}, \texttt{CustomerId}, \texttt{Surname}.
+\end{itemize}
+
+\noindent
+Việc đặc tả biến theo ba nhóm trên không chỉ phản ánh cấu trúc gốc của bộ dữ liệu, mà còn phục vụ trực tiếp cho thiết kế pipeline mô hình: 
+(i) nhóm \textit{categorical} sẽ được mã hoá one-hot trong bước tiền xử lý, 
+(ii) nhóm \textit{numeric} được chuẩn hoá để phù hợp với Logistic Regression có regularization, 
+và (iii) các cột \textit{ID} bị loại bỏ khỏi mô hình vì không mang ý nghĩa giải thích về hành vi churn mà chỉ có vai trò định danh kỹ thuật. 
+Đặc tả rõ ràng ngay từ đầu giúp đảm bảo tính tái lập, giảm nguy cơ sử dụng nhầm cột trong huấn luyện và tạo cầu nối chặt chẽ giữa mô tả dữ liệu, bước EDA và kiến trúc pipeline ở các chương sau.
+
+\subsection*{Mô tả ý nghĩa các biến}
+\begin{itemize}
+  \item \texttt{CreditScore}: điểm tín dụng tổng hợp của khách hàng, phản ánh mức độ rủi ro tín dụng; giá trị càng cao thường biểu thị lịch sử tín dụng tốt hơn.
+  \item \texttt{Geography}: quốc gia/khu vực cư trú của khách hàng (ví dụ: France, Spain, Germany), cho phép phân tích khác biệt churn theo thị trường địa lý.
+  \item \texttt{Gender}: giới tính của khách hàng (Male/Female), dùng để kiểm tra xem churn có khác biệt đáng kể giữa nam và nữ hay không.
+  \item \texttt{Age}: tuổi của khách hàng (năm), đại diện cho giai đoạn vòng đời và có thể liên quan đến nhu cầu sản phẩm/nguy cơ rời bỏ.
+  \item \texttt{Tenure}: số năm khách hàng đã gắn bó với ngân hàng, phản ánh độ trung thành tương đối; Tenure thấp có thể gắn với rủi ro churn cao hơn.
+  \item \texttt{Balance}: số dư tài khoản (tiền tệ), đo lường quy mô tài sản mà khách đang duy trì tại ngân hàng.
+  \item \texttt{NumOfProducts}: số lượng sản phẩm/dịch vụ mà khách hàng đang sử dụng (tài khoản, thẻ, khoản vay,\ldots), cho biết mức độ gắn kết về sản phẩm.
+  \item \texttt{HasCrCard}: biến nhị phân cho biết khách có sở hữu thẻ tín dụng tại ngân hàng hay không.
+  \item \texttt{IsActiveMember}: biến nhị phân cho biết khách có được phân loại là ``active member'' (thành viên hoạt động) hay không; đây là chỉ báo hành vi quan trọng, thường liên quan chặt chẽ đến churn.
+  \item \texttt{EstimatedSalary}: mức thu nhập ước tính của khách hàng, giúp phân đoạn theo khả năng chi tiêu và tiềm năng giá trị vòng đời.
+  \item \texttt{Exited}: biến mục tiêu nhị phân, bằng 1 nếu khách đã rời bỏ ngân hàng trong giai đoạn quan sát và 0 nếu vẫn còn duy trì quan hệ.
+\end{itemize}
+
+\section{Tổng quan bộ dữ liệu}
+Dataset ghi nhận thông tin của 10{,}000 khách hàng cá nhân tại một ngân hàng, với đầy đủ 11 biến giải thích (không tính các cột ID) và một biến mục tiêu nhị phân \texttt{Exited}. Tỷ lệ churn quan sát được ở mức xấp xỉ 20.37\%, tức là khoảng một phần năm khách trong mẫu đã rời bỏ ngân hàng trong giai đoạn quan sát. Cấu trúc này phản ánh bối cảnh thực tế của bài toán churn: dữ liệu đủ lớn để ước lượng mô hình một cách ổn định, đồng thời vẫn duy trì hiện tượng mất cân bằng lớp đáng kể.
+
+Nhóm biến numeric bao gồm cả các chỉ báo hành vi (ví dụ: \texttt{NumOfProducts}, \texttt{IsActiveMember}) lẫn các biến phản ánh trạng thái tài chính (\texttt{CreditScore}, \texttt{Balance}, \texttt{EstimatedSalary}), cho phép mô hình hoá đồng thời cả \textit{chất lượng quan hệ} và \textit{sức khoẻ tài chính} của khách hàng. Nhóm biến categorical (\texttt{Geography}, \texttt{Gender}) giúp bắt được khác biệt về churn theo khu vực địa lý và giới tính, vốn thường là nguồn insight quan trọng trong thực tiễn ngân hàng.
+
+\section{Thống kê mô tả sơ bộ}
+Kết quả phân tích khám phá (EDA) cho thấy dữ liệu không có thiếu giá trị ở bất kỳ biến nào (\texttt{missing\_by\_column} đều bằng 0 trong \texttt{assets/outputs/eda\_summary.json}); do đó không cần các bước xử lý missing phức tạp. Tỷ lệ churn trung bình khoảng 20.37\% là tương đối phù hợp với báo cáo churn trong ngành, và là căn cứ để lựa chọn cấu hình mô hình xử lý mất cân bằng lớp ở các phần sau.
+
+Tóm tắt ở mức tổng quan, bộ dữ liệu có:
+\begin{itemize}
+  \item 10{,}000 quan sát (\texttt{n\_rows = 10000}) và 14 biến tổng cộng (\texttt{n\_cols = 14}, bao gồm cả các cột ID và target).
+  \item Tỷ lệ khách rời bỏ \texttt{Exited = 1} khoảng 20.37\%, phản ánh mức churn đáng kể nhưng không quá cực đoan.
+  \item Không có giá trị thiếu ở bất kỳ cột nào, giúp quy trình tiền xử lý tập trung vào mã hoá và chuẩn hoá thay vì xử lý thiếu dữ liệu.
+\end{itemize}
+
+Về phân phối, các biến như \texttt{Age}, \texttt{CreditScore}, \texttt{Balance} và \texttt{EstimatedSalary} có miền giá trị rộng và độ lệch nhất định giữa hai nhóm churn/không churn, từ đó cung cấp tín hiệu ban đầu cho việc xây dựng mô hình. Các quan sát này được cụ thể hoá trong chương Phân tích khám phá (EDA), nơi các biểu đồ tỷ lệ churn theo nhóm và phân phối theo churn được trình bày chi tiết hơn.
+
+\section{Lưu ý về mất cân bằng lớp}
+Bài toán churn thường có \textit{class imbalance} (mất cân bằng lớp), do đó trong phần mô hình hoá có sử dụng \texttt{class\_weight='balanced'} để điều chỉnh trọng số lớp trong Logistic Regression.
+
+

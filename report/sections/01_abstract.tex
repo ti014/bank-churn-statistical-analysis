@@ -1,0 +1,16 @@
+\chapter*{Tóm tắt (Abstract)}
+\addcontentsline{toc}{chapter}{Tóm tắt (Abstract)}
+
+Báo cáo này nghiên cứu bài toán \textit{customer churn} (khách hàng rời bỏ) trong ngân hàng với mục tiêu \textbf{(i) dự đoán churn} và \textbf{(ii) diễn giải các yếu tố ảnh hưởng}. 
+Dữ liệu gồm 10{,}000 quan sát; biến mục tiêu là \texttt{Exited} (1 = churn, 0 = không churn).
+
+Phương pháp chính gồm:
+\begin{itemize}
+  \item \textit{Logistic Regression} (hồi quy logistic) trong \textit{sklearn pipeline} (pipeline của sklearn) để dự đoán.
+  \item \textit{Logit} (mô hình logit) trong \textit{statsmodels} để suy luận thống kê và báo cáo \textit{Odds Ratio} (tỷ số odds), khoảng tin cậy 95\% và p-value.
+\end{itemize}
+
+Kết quả trên tập test (từ \texttt{assets/outputs/logistic\_metrics.json}): ROC AUC = 0.7771, Accuracy = 0.7135, Precision = 0.3872, Recall = 0.7002, F1 = 0.4987. 
+Về diễn giải, các yếu tố nổi bật gồm: \textbf{Age} làm tăng odds churn; \textbf{IsActiveMember} làm giảm odds churn mạnh; \textbf{Geography\_Germany} (so với baseline France) làm tăng odds churn; \textbf{Gender\_Male} (so với baseline Female) làm giảm odds churn.
+
+

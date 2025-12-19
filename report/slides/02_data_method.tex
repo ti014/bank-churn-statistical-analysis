@@ -1,0 +1,109 @@
+% Data and Methodology slides
+\begin{frame}{Dữ liệu}
+  \textbf{Dataset:} \texttt{Churn\_Modelling.csv} với 10{,}000 quan sát, 11 biến giải thích
+  
+  \vspace{0.4cm}
+  \textbf{Biến phân loại:}
+  \begin{itemize}
+    \item Geography
+    \item Gender
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \textbf{Biến số:}
+  \begin{itemize}
+    \item CreditScore, Age, Tenure
+    \item Balance, NumOfProducts
+    \item HasCrCard, IsActiveMember
+    \item EstimatedSalary
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \textbf{Biến mục tiêu:} \texttt{Exited} (1 = churn, 0 = không churn)
+\end{frame}
+
+\begin{frame}{Dữ liệu - Lưu ý}
+  \begin{alertblock}{Lưu ý}
+    Tỷ lệ churn 20.37\% $\Rightarrow$ mất cân bằng lớp $\Rightarrow$ dùng \texttt{class\_weight='balanced'}
+  \end{alertblock}
+  
+  \vspace{0.4cm}
+  \textbf{Ý nghĩa:}
+  \begin{itemize}
+    \item Dataset có tỷ lệ churn khoảng 20\%, không quá cực đoan
+    \item Vẫn cần xử lý mất cân bằng để tránh thiên lệch về lớp majority
+    \item \texttt{class\_weight='balanced'} tự động điều chỉnh trọng số theo tỷ lệ lớp
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Mô hình Logistic Regression - Công thức}
+  \textbf{Mô hình xác suất:} Với vector đặc trưng $x \in \mathbb{R}^d$:
+  \[
+  p(y=1\mid x) = \sigma(z) = \frac{1}{1+e^{-z}}, \quad z = \beta_0 + \beta^\top x
+  \]
+  
+  \vspace{0.5cm}
+  \textbf{Dạng logit (log-odds):}
+  \[
+  \log\left(\frac{p}{1-p}\right) = \beta_0 + \sum_{j=1}^{d}\beta_j x_j
+  \]
+\end{frame}
+
+\begin{frame}{Mô hình Logistic Regression - Chuyển đổi}
+  \textbf{Chuyển từ log-odds sang xác suất:}
+  \[
+  p = \sigma(\text{logit}) = \frac{1}{1 + e^{-\text{logit}}}
+  \]
+  
+  \vspace{0.5cm}
+  \textbf{Đặc điểm:}
+  \begin{itemize}
+    \item Hàm logistic $\sigma(z)$ luôn cho giá trị trong $(0,1)$
+    \item Phù hợp để biểu diễn xác suất
+    \item Logit tuyến tính theo $x$, dễ suy luận và kiểm định
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hàm mục tiêu và Regularization}
+  \textbf{Hàm mục tiêu:} Negative Log-Likelihood (NLL) + $\ell_2$ regularization
+  \[
+  \mathcal{L}(\beta) = -\sum_{i=1}^{n}\Big[y_i\log p_i + (1-y_i)\log(1-p_i)\Big] + \lambda \|\beta\|_2^2
+  \]
+  
+  \vspace{0.4cm}
+  \begin{itemize}
+    \item Phần đầu: tổng âm log-likelihood của các biến Bernoulli độc lập
+    \item Hạng tử $\lambda \|\beta\|_2^2$: regularization để giảm overfitting
+  \end{itemize}
+  
+  \vspace{0.3cm}
+  \begin{alertblock}{Lưu ý về tham số}
+    Trong công thức toán: dùng $\lambda$ (regularization strength)
+    
+    Trong sklearn: dùng \texttt{C} với quan hệ $C = 1/\lambda$
+    
+    $\Rightarrow$ $C$ lớn $\Leftrightarrow$ $\lambda$ nhỏ $\Leftrightarrow$ regularization yếu
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Pipeline xử lý}
+  \textbf{Tiền xử lý:}
+  \begin{itemize}
+    \item \textbf{OneHotEncoder} cho categorical
+    \item \textbf{StandardScaler} cho numeric
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \textbf{Thiết kế thí nghiệm:}
+  \begin{itemize}
+    \item Train/Test: stratified 80/20
+    \item Threshold: 0.5 (có thể tối ưu)
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \textbf{Hai vai trò:}
+  \begin{itemize}
+    \item \textbf{sklearn}: pipeline dự đoán (hiệu năng, tốc độ)
+    \item \textbf{statsmodels}: suy luận thống kê (OR, CI, p-value)
+  \end{itemize}
+\end{frame}

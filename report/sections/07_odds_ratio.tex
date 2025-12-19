@@ -1,0 +1,92 @@
+\chapter{Suy luận thống kê: Odds Ratio (OR)}
+
+\section{Từ hệ số \texorpdfstring{$\beta$}{beta} đến Odds Ratio}
+Trong mô hình logit:
+\[
+\log\left(\frac{p}{1-p}\right) = \beta_0 + \sum_{j=1}^{d}\beta_j x_j.
+\]
+Với mỗi biến \(x_j\), \textit{Odds Ratio} (tỷ số odds) được định nghĩa:
+\[
+OR_j = \exp(\beta_j).
+\]
+Diễn giải: nếu tăng \(x_j\) thêm 1 đơn vị (giữ các biến khác không đổi), odds churn sẽ nhân với \(OR_j\).
+
+\section{Kiểm định giả thuyết cho từng hệ số}
+Khi báo cáo p-value cho từng hệ số \(\beta_j\), ta thực chất đang kiểm định:
+\[
+H_0: \beta_j = 0 \quad \Leftrightarrow \quad OR_j = 1
+\]
+chống lại giả thuyết đối:
+\[
+H_1: \beta_j \neq 0 \quad \Leftrightarrow \quad OR_j \neq 1.
+\]
+Với mức ý nghĩa \(\alpha = 0.05\), nếu p-value \(< \alpha\) thì bác bỏ \(H_0\), kết luận biến \(x_j\) có ý nghĩa thống kê (tác động đáng kể lên log-odds churn); ngược lại, không đủ bằng chứng để khẳng định biến đó khác 0 trong mô hình hiện tại.
+
+\section{Baseline (nhóm tham chiếu) cho biến phân loại}
+Do categorical được dummy hoá theo cơ chế \textit{drop-first} (loại một nhóm làm baseline), các biến:
+\begin{itemize}
+  \item \texttt{Geography\_Germany}, \texttt{Geography\_Spain} được hiểu \textbf{so với baseline Geography}.
+  \item \texttt{Gender\_Male} được hiểu \textbf{so với baseline Gender}.
+\end{itemize}
+Từ \texttt{assets/outputs/odds\_ratio\_table.csv} quan sát thấy chỉ có \texttt{Geography\_Germany} và \texttt{Geography\_Spain} (không có France), nên baseline Geography là \textbf{France}. Tương tự, chỉ có \texttt{Gender\_Male} nên baseline Gender là \textbf{Female}.
+
+\section{Bảng OR và Forest plot}
+\input{tables/odds_ratio_table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{forest_plot_odds_ratio.png}
+  \caption{Forest plot Odds Ratio}
+\end{figure}
+
+\noindent
+Trong bảng OR, mỗi dòng tương ứng với một biến (hoặc nhóm tham chiếu dummy) trong mô hình logit, với các cột:
+\begin{itemize}
+  \item \textbf{OR}: Odds Ratio ước lượng, bằng \(\exp(\hat{\beta}_j)\), cho biết mức độ nhân odds churn khi biến tăng 1 đơn vị (hoặc chuyển từ nhóm baseline sang nhóm đó đối với biến phân loại).
+  \item \textbf{95\% CI}: khoảng tin cậy 95\% cho OR, được suy ra từ khoảng tin cậy của \(\beta_j\); nếu toàn bộ khoảng nằm trên 1 (hoặc dưới 1), hiệu ứng được coi là có ý nghĩa và nhất quán về chiều.
+  \item \textbf{p-value}: xác suất quan sát được (hoặc lớn hơn) độ lệch của hệ số so với 0 dưới giả thuyết \(H_0: \beta_j = 0\); giá trị nhỏ (thường $<0.05$) hàm ý biến có ý nghĩa thống kê.
+\end{itemize}
+Forest plot trực quan hoá cùng một thông tin: trục hoành ở thang log hoặc thang OR, với điểm giữa là OR ước lượng, đoạn thẳng ngang biểu diễn 95\% CI và đường dọc tại OR = 1 là ranh giới ``không hiệu ứng''. Các biến có đoạn CI không cắt qua 1 và nằm xa về một phía thể hiện tác động mạnh và ổn định lên churn, trong khi các biến có CI rộng hoặc bao quanh 1 mang tính không chắc chắn cao hơn và ít được ưu tiên trong diễn giải nghiệp vụ.
+
+\section{Một số điểm diễn giải trọng tâm}
+\begin{itemize}
+  \item \textbf{Age}: OR = 1.0754 (\(\approx\) tăng 7.54\% odds churn cho mỗi 1 năm tuổi).
+  \item \textbf{IsActiveMember}: OR = 0.3411 (giảm mạnh odds churn khi khách là active member).
+  \item \textbf{Geography\_Germany}: OR = 2.1700 (odds churn cao hơn so với baseline France).
+  \item \textbf{Gender\_Male}: OR = 0.5895 (odds churn thấp hơn so với baseline Female).
+\end{itemize}
+
+\noindent
+Nhìn tổng thể bảng OR, có thể nhóm các biến thành hai loại chính: (i) \textit{yếu tố rủi ro} với OR $>$ 1 làm tăng odds churn (Age, Geography\_Germany, một phần Geography\_Spain), và (ii) \textit{yếu tố bảo vệ} với OR $<$ 1 làm giảm odds churn (IsActiveMember, Gender\_Male, NumOfProducts, HasCrCard ở mức độ nhẹ hơn). Các biến có OR rất gần 1 (Balance, EstimatedSalary) về mặt toán học vẫn có đóng góp, nhưng với đơn vị đo hiện tại, tác động biên cho mỗi 1 đơn vị thay đổi là rất nhỏ, vì vậy việc diễn giải thực tiễn cần đi kèm với rescale (ví dụ OR theo 10{,}000 đơn vị).
+
+Ở mức ý nghĩa thống kê, các yếu tố Age, IsActiveMember, Geography\_Germany và Gender\_Male đều có p-value rất nhỏ (xem \texttt{odds\_ratio\_table.tex}), cho thấy ảnh hưởng của chúng lên churn là ổn định và ít có khả năng do nhiễu ngẫu nhiên. Từ góc độ nghiệp vụ, Age và Geography\_Germany có thể được xem là các chỉ báo rủi ro cần được giám sát chặt hơn (ví dụ ưu tiên trong danh sách khách hàng cần can thiệp), trong khi IsActiveMember và Gender\_Male phản ánh những phân khúc mà ngân hàng có thể khai thác như ``vùng an toàn tương đối'', hoặc sử dụng trạng thái ``active'' như một đòn bẩy chính sách để giảm churn.
+
+\section{Phương trình logit ước lượng (từ statsmodels)}
+Về mặt lý thuyết, mô hình logit giả định rằng log-odds churn là một hàm tuyến tính của các biến giải thích sau khi đã dummy hoá:
+\[
+\log\left(\frac{p}{1-p}\right) = \beta_0 + \sum_{j=1}^{d}\beta_j x_j,
+\]
+trong đó \(\beta_0, \beta_1, \ldots, \beta_d\) là các tham số chưa biết. Khi fit mô hình Logit bằng Statsmodels trên ma trận thiết kế đã được dummy hoá, ta thu được các ước lượng \(\hat{\beta}_j\) được báo cáo trong \texttt{assets/outputs/logit\_summary.txt}. Thay các hệ số ước lượng này vào công thức trên, ta có phương trình logit ước lượng cụ thể:
+\begin{equation*}
+\small
+\begin{aligned}
+\log\left(\frac{p}{1-p}\right)
+&= -3.3923 \\
+&\phantom{=} - 0.0007 \cdot \text{CreditScore}
+          + 0.0727 \cdot \text{Age}
+          - 0.0159 \cdot \text{Tenure} \\
+&\phantom{=} + 2.637\times 10^{-6} \cdot \text{Balance}
+          - 0.1015 \cdot \text{NumOfProducts}
+          - 0.0447 \cdot \text{HasCrCard} \\
+&\phantom{=} - 1.0754 \cdot \text{IsActiveMember}
+          + 4.807\times 10^{-7} \cdot \text{EstimatedSalary} \\
+&\phantom{=} + 0.7747 \cdot \text{Geography\_Germany}
+          + 0.0352 \cdot \text{Geography\_Spain}
+          - 0.5285 \cdot \text{Gender\_Male}.
+\end{aligned}
+\end{equation*}
+
+Với một khách hàng có giá trị cụ thể của các biến \(\text{CreditScore}, \text{Age}, \ldots, \text{Gender\_Male}\), ta thay trực tiếp các giá trị đó vào vế phải để tính ra log-odds; sau đó xác suất churn ước lượng được tính theo:
+\[
+p = \sigma(\text{logit}) = \frac{1}{1 + e^{-\text{logit}}}.
+\]

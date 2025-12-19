@@ -1,0 +1,178 @@
+% Odds Ratio slides
+\begin{frame}{Odds Ratio (OR) - Mô hình logit}
+  \textbf{Mô hình logit:}
+  \[
+  \log\left(\frac{p}{1-p}\right) = \beta_0 + \sum_{j=1}^{d}\beta_j x_j
+  \]
+  
+  \vspace{0.5cm}
+  \textbf{Định nghĩa Odds Ratio:} Với hệ số $\beta_j$:
+  \[
+  OR_j = \exp(\beta_j)
+  \]
+\end{frame}
+
+\begin{frame}{Odds Ratio (OR) - Diễn giải và kiểm định}
+  \textbf{Diễn giải:} Tăng $x_j$ thêm 1 đơn vị (giữ các biến khác không đổi), odds churn sẽ \textbf{nhân với $OR_j$}.
+  
+  \vspace{0.5cm}
+  \textbf{Kiểm định giả thuyết:}
+  \[
+  H_0: \beta_j = 0 \quad \Leftrightarrow \quad OR_j = 1
+  \]
+  
+  \vspace{0.4cm}
+  Nếu \textcolor{mainred}{\textbf{p-value $< 0.05$}}: bác bỏ $H_0$, biến có ý nghĩa thống kê
+\end{frame}
+
+\begin{frame}{Bảng Odds Ratio - Các biến quan trọng}
+  \footnotesize
+  \begin{center}
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      \textbf{Feature} & \textbf{OR} & \textbf{95\% CI} & \textbf{p-value} \\
+      \midrule
+      \textcolor{mainred}{\textbf{Age}} & \textbf{1.0754} & [1.0700, 1.0809] & $< 10^{-100}$ \\
+      \textcolor{maingreen}{\textbf{IsActiveMember}} & \textbf{0.3411} & [0.3047, 0.3820] & $< 10^{-50}$ \\
+      \textcolor{mainred}{\textbf{Geography\_Germany}} & \textbf{2.1700} & [1.9004, 2.4778] & $< 10^{-20}$ \\
+      \textcolor{maingreen}{\textbf{Gender\_Male}} & \textbf{0.5895} & [0.5298, 0.6559] & $< 10^{-15}$ \\
+      NumOfProducts & 0.9035 & [0.8237, 0.9909] & 0.0312 \\
+      CreditScore & 0.9993 & [0.9988, 0.9999] & 0.0171 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Bảng Odds Ratio - Chú thích}
+  \textbf{Chú thích:}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textbf{OR} = $\exp(\hat{\beta}_j)$: Odds Ratio ước lượng
+    \item \textbf{95\% CI}: Khoảng tin cậy 95\% cho OR
+    \item \textbf{p-value}: Mức ý nghĩa thống kê
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \textbf{Diễn giải:}
+  \begin{itemize}
+    \item OR $>$ 1: tăng odds churn
+    \item OR $<$ 1: giảm odds churn
+    \item OR = 1: không có tác động
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Forest Plot Odds Ratio}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{forest_plot_odds_ratio.png}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Forest Plot - Diễn giải}
+  \textbf{Diễn giải Forest Plot:}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item Đường dọc tại OR = 1: ranh giới ``không hiệu ứng''
+    \item Điểm giữa: OR ước lượng
+    \item Đoạn thẳng ngang: 95\% CI
+    \item CI không cắt qua 1: tác động có \textcolor{mainred}{\textbf{ý nghĩa thống kê}}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Yếu tố rủi ro (OR $>$ 1)}
+  \textcolor{mainred}{$\uparrow$ Tăng odds churn}
+  
+  \vspace{0.4cm}
+  \begin{itemize}
+    \item \textbf{Age}: OR = 1.0754
+    \begin{itemize}
+      \footnotesize
+      \item Mỗi 1 năm tuổi tăng $\approx$ 7.54\% odds churn
+    \end{itemize}
+    
+    \vspace{0.2cm}
+    \item \textbf{Geography\_Germany}: OR = 2.17
+    \begin{itemize}
+      \footnotesize
+      \item Odds churn cao gấp 2.17 lần so với France (baseline)
+    \end{itemize}
+    
+    \vspace{0.2cm}
+    \item Geography\_Spain: OR $\approx$ 1.04
+    \begin{itemize}
+      \footnotesize
+      \item \textcolor{gray}{Không có ý nghĩa thống kê} (p-value = 0.618)
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Yếu tố bảo vệ (OR $<$ 1)}
+  \textcolor{maingreen}{$\downarrow$ Giảm odds churn}
+  
+  \vspace{0.4cm}
+  \begin{itemize}
+    \item \textbf{IsActiveMember}: OR = 0.34
+    \begin{itemize}
+      \footnotesize
+      \item Giảm mạnh nhất - yếu tố bảo vệ quan trọng nhất
+    \end{itemize}
+    
+    \vspace{0.2cm}
+    \item \textbf{Gender\_Male}: OR = 0.59
+    \begin{itemize}
+      \footnotesize
+      \item Odds churn thấp hơn Female (baseline)
+    \end{itemize}
+    
+    \vspace{0.2cm}
+    \item NumOfProducts: OR $<$ 1
+    \begin{itemize}
+      \footnotesize
+      \item Số sản phẩm nhiều hơn giảm nhẹ odds churn
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Diễn giải nghiệp vụ}
+  \textbf{Yếu tố cần giám sát:}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textcolor{mainred}{\textbf{Age}}
+    \begin{itemize}
+      \footnotesize
+      \item Mỗi 1 năm tuổi tăng $\approx$ 7.54\% odds churn
+    \end{itemize}
+    \item \textcolor{mainred}{\textbf{Geography\_Germany}}
+    \begin{itemize}
+      \footnotesize
+      \item Odds churn cao gấp 2.17 lần so với France
+    \end{itemize}
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \textbf{Yếu tố bảo vệ:}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item \textcolor{maingreen}{\textbf{IsActiveMember}}: giảm mạnh odds churn (OR = 0.34)
+    \item \textcolor{maingreen}{\textbf{Gender\_Male}}: odds churn thấp hơn Female (OR = 0.59)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Khuyến nghị}
+  \begin{alertblock}{Khuyến nghị}
+    Ưu tiên tăng tỷ lệ active member và xây chương trình giữ chân theo nhóm tuổi
+  \end{alertblock}
+  
+  \vspace{0.4cm}
+  \textbf{Các hành động cụ thể:}
+  \begin{itemize}
+    \item Tăng tương tác với khách hàng để nâng cao tỷ lệ active member
+    \item Xây dựng chương trình ưu đãi cho nhóm tuổi có rủi ro cao
+    \item Phân tích sâu nguyên nhân churn tại Germany
+    \item Tối ưu decision threshold theo chi phí/lợi ích
+  \end{itemize}
+\end{frame}

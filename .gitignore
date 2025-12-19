@@ -1,0 +1,95 @@
+# ===== Python / Build =====
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+*.pyd
+.Python
+
+# packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ===== Virtual env / Conda =====
+.venv/
+venv/
+env/
+ENV/
+.env/
+.conda/
+
+# ===== IDE / OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===== Caches =====
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# ===== Project-generated artifacts =====
+# Keep CSV/JSON/PNG results if you want to submit with the thesis, but ignore large/binary model dumps by default.
+outputs/*.joblib
+
+# ===== LaTeX Build Files =====
+# Auxiliary files
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.synctex(busy)
+
+# Log files
+*.log
+*.blg
+*.bbl
+
+# Table of contents, lists
+*.toc
+*.lof
+*.lot
+*.lol
+*.loa
+
+# Bibliography
+*.bbl
+*.blg
+*.run.xml
+
+# Other auxiliary files
+*.out
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+*.alg
+*.bcf
+*.figlist
+*.makefile
+*.fls
+*.fdb_latexmk
+*.auxlock
+
+# Keep PDF files (explicitly allow)
+!*.pdf
+
+# ===== Beamer Build Files =====
+# Beamer generates same auxiliary files as regular LaTeX
+# Already covered above, but explicitly list nav/snm for presentations
+*.nav
+*.snm
+*.vrb
