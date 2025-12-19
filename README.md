@@ -4,7 +4,8 @@
 
 Nghiên cứu các yếu tố ảnh hưởng đến quyết định rời bỏ của khách hàng ngân hàng bằng mô hình Hồi quy Logistic (Logistic Regression).
 
-**Dataset**: `data/Churn_Modelling.csv`
+**Dataset**: `data/Churn_Modelling.csv`  
+Nguồn: [Kaggle - Bank Customer Churn Prediction](https://www.kaggle.com/datasets/shantanudhakadd/bank-customer-churn-prediction)
 
 ## Tổng quan
 
